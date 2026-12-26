@@ -391,7 +391,7 @@ func TestEntityRepository_PatchAndPut(t *testing.T) {
 		got, err := tRepos.Entities.GetOne(ctx, e.ID)
 		require.NoError(t, err)
 		assert.Equal(t, name, got.Name)
-		assert.Equal(t, quantity, got.Quantity)
+		assert.InDelta(t, quantity, got.Quantity, 0.000001)
 		assert.Equal(t, AssetID(123456), got.AssetID)
 		require.NotNil(t, got.Parent)
 		assert.Equal(t, parent.ID, got.Parent.ID)
